@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: yash-fde-roadmap
+    runtime: static
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false

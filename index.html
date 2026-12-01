@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today's Cue Card — Backend, GenAI & FDE Roadmap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">Y</div>
+        <div>
+          <div class="brand-kicker">Yash Jha · Mastery Tracker</div>
+          <h1>FDE &amp; Agentic AI Cue Cards</h1>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Completed</span>
+          <strong id="overallCount">0 / 0 Days</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Tasks Ticked</span>
+          <strong id="tasksCount">0%</strong>
+        </div>
+        <div class="stat-pill accent">
+          <span class="stat-label">Current Day</span>
+          <strong id="currentDayBadge">Day 1</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="overallProgressBar"></div>
+    </div>
+
+    <nav class="controls-bar">
+      <div class="view-tabs" role="tablist">
+        <button class="tab-btn active" data-view="today" id="tabToday">Today's Cue Card</button>
+        <button class="tab-btn" data-view="map" id="tabMap">All Days Map</button>
+      </div>
+
+      <div class="filter-group">
+        <select id="phaseFilter" aria-label="Filter by Phase">
+          <option value="all">All 5 Phases</option>
+          <option value="Phase 1">Phase 1: Backend &amp; DB</option>
+          <option value="Phase 2">Phase 2: Production &amp; AWS</option>
+          <option value="Phase 3">Phase 3: GenAI &amp; Hybrid RAG</option>
+          <option value="Phase 4">Phase 4: Agentic AI &amp; Evals</option>
+          <option value="Phase 5">Phase 5: FDE Mastery</option>
+        </select>
+        <button class="ghost-btn" id="jumpTodayBtn" title="Jump to first incomplete day">Go to Today</button>
+        <button class="ghost-btn" id="exportBtn" title="Export progress JSON">Export</button>
+        <label class="ghost-btn file-btn" title="Import progress JSON">
+          Import <input type="file" id="importInput" accept="application/json" hidden />
+        </label>
+      </div>
+    </nav>
+
+    <!-- TODAY'S WORK CUE CARD VIEW -->
+    <main id="todayView" class="today-view">
+      <div class="cue-nav">
+        <button class="nav-arrow" id="prevDayBtn">&larr; Previous Day</button>
+        <span class="cue-position" id="cuePositionLabel">Day 1 of 60</span>
+        <button class="nav-arrow" id="nextDayBtn">Next Day &rarr;</button>
+      </div>
+
+      <article class="cue-card" id="activeCueCard">
+        <div class="cue-header">
+          <div>
+            <span class="phase-tag" id="cardPhase">Phase 1</span>
+            <span class="step-tag" id="cardStep">Step 1</span>
+          </div>
+          <button class="complete-day-btn" id="toggleDayDoneBtn">
+            <span class="check-icon">&#10003;</span> Mark Day Complete
+          </button>
+        </div>
+
+        <h2 class="cue-title" id="cardTitle">Loading...</h2>
+        <p class="cue-prereq" id="cardPrereq"></p>
+        <p class="cue-summary" id="cardSummary"></p>
+
+        <div class="cue-section">
+          <div class="section-head">
+            <h3>Today's Work Checklist</h3>
+            <span class="day-mini-progress" id="dayMiniProgress">0 / 4 done</span>
+          </div>
+          <div class="checklist" id="cardChecklist"></div>
+        </div>
+
+        <div class="cue-footer-grid">
+          <div class="cue-box">
+            <h4>Where &amp; How to Learn</h4>
+            <p id="cardResources"></p>
+          </div>
+          <div class="cue-box gate">
+            <h4>Mastery Gate (Pass Criteria)</h4>
+            <p id="cardGate"></p>
+          </div>
+        </div>
+
+        <div class="cue-notes">
+          <label for="dayNotes">Personal Notes / Commands / Gotchas</label>
+          <textarea id="dayNotes" placeholder="Write what you learned, benchmark numbers (e.g. EXPLAIN ANALYZE ms), or mistakes to revisit..."></textarea>
+        </div>
+      </article>
+    </main>
+
+    <!-- ALL DAYS MAP VIEW -->
+    <main id="mapView" class="map-view hidden">
+      <div class="days-grid" id="daysGrid"></div>
+    </main>
+
+    <footer class="footer">
+      <span>Progress auto-saves in your browser (use Export/Import to sync across devices).</span>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
